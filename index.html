@@ -9,15 +9,18 @@
     <script src="https://www.paypal.com/sdk/js?client-id=AY4W0r2JW1kNsYau1UsFloXL8Wxsq71LHRTzEydm1I8vzB_kntWvlSIf5Luqp6Cz-Jzy_wNcFL_zpwos&currency=EUR"></script>
     <style>
         :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --paypal: #003087;
-            --paypal-light: #009cde;
-            --success: #10b981;
-            --danger: #ef4444;
-            --dark: #212529;
-            --light: #f8f9fa;
-            --gray: #adb5bd;
+            --primary: rgba(37, 99, 235, 0.8);
+            --primary-dark: rgba(29, 78, 216, 0.9);
+            --paypal: rgba(0, 48, 135, 0.8);
+            --paypal-light: rgba(0, 156, 222, 0.8);
+            --success: rgba(16, 185, 129, 0.8);
+            --danger: rgba(239, 68, 68, 0.8);
+            --dark: rgba(33, 37, 41, 0.9);
+            --light: rgba(248, 249, 250, 0.8);
+            --gray: rgba(173, 181, 189, 0.7);
+            --glass: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --glass-shadow: rgba(0, 0, 0, 0.1);
         }
 
         * {
@@ -28,7 +31,7 @@
         }
 
         body {
-            background-color: #f1f3f5;
+            background: linear-gradient(135deg, #e0e5ec, #f0f4f8);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -37,12 +40,19 @@
         }
 
         .payment-container {
-            background: white;
-            border-radius: 1rem;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
             width: 100%;
             max-width: 500px;
             padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 
+                8px 8px 16px rgba(0, 0, 0, 0.1),
+                -8px -8px 16px rgba(255, 255, 255, 0.5),
+                inset 1px 1px 2px rgba(255, 255, 255, 0.2),
+                inset -1px -1px 2px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--glass-border);
         }
 
         .payment-header {
@@ -51,14 +61,17 @@
         }
 
         .payment-title {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             color: var(--dark);
             margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
         }
 
         .payment-subtitle {
             color: var(--gray);
             font-size: 0.9rem;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .payment-form {
@@ -73,23 +86,35 @@
         .form-label {
             display: block;
             margin-bottom: 0.5rem;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.9rem;
+            color: var(--dark);
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .form-control {
             width: 100%;
             padding: 0.8rem 1rem;
-            border: 1px solid #dee2e6;
-            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.8rem;
             font-size: 1rem;
             transition: all 0.3s;
+            box-shadow: 
+                3px 3px 6px rgba(0, 0, 0, 0.1),
+                -3px -3px 6px rgba(255, 255, 255, 0.5),
+                inset 1px 1px 2px rgba(255, 255, 255, 0.2);
+            color: var(--dark);
         }
 
         .form-control:focus {
             border-color: var(--primary);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            box-shadow: 
+                0 0 0 3px rgba(37, 99, 235, 0.2),
+                3px 3px 6px rgba(0, 0, 0, 0.1),
+                -3px -3px 6px rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.8);
         }
 
         .currency-symbol {
@@ -99,6 +124,7 @@
             transform: translateY(-50%);
             color: var(--gray);
             pointer-events: none;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .payment-options {
@@ -112,19 +138,30 @@
             display: flex;
             align-items: center;
             padding: 1rem;
-            border: 1px solid #dee2e6;
-            border-radius: 0.5rem;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 0.8rem;
             cursor: pointer;
             transition: all 0.3s;
+            box-shadow: 
+                4px 4px 8px rgba(0, 0, 0, 0.1),
+                -4px -4px 8px rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
         }
 
         .payment-option:hover {
-            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 
+                6px 6px 12px rgba(0, 0, 0, 0.1),
+                -6px -6px 12px rgba(255, 255, 255, 0.5);
         }
 
         .payment-option.active {
             border-color: var(--primary);
-            background: rgba(37, 99, 235, 0.05);
+            background: rgba(37, 99, 235, 0.1);
+            box-shadow: 
+                inset 2px 2px 4px rgba(0, 0, 0, 0.1),
+                inset -2px -2px 4px rgba(255, 255, 255, 0.5);
         }
 
         .payment-icon {
@@ -137,6 +174,9 @@
             margin-right: 1rem;
             font-size: 1.2rem;
             color: white;
+            box-shadow: 
+                2px 2px 4px rgba(0, 0, 0, 0.2),
+                -2px -2px 4px rgba(255, 255, 255, 0.3);
         }
 
         .paypal-icon {
@@ -148,20 +188,24 @@
         }
 
         .payment-method-name {
-            font-weight: 500;
+            font-weight: 600;
             flex-grow: 1;
+            color: var(--dark);
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .payment-method-info {
             font-size: 0.8rem;
             color: var(--gray);
             margin-top: 0.2rem;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .check-icon {
             color: var(--success);
             opacity: 0;
             transition: opacity 0.3s;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
         }
 
         .payment-option.active .check-icon {
@@ -171,7 +215,7 @@
         .btn {
             width: 100%;
             padding: 1rem;
-            border-radius: 0.5rem;
+            border-radius: 0.8rem;
             border: none;
             cursor: pointer;
             font-weight: 600;
@@ -181,28 +225,46 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
+            box-shadow: 
+                4px 4px 8px rgba(0, 0, 0, 0.1),
+                -4px -4px 8px rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            color: white;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
         }
 
         .btn-card {
             background: linear-gradient(to right, var(--primary), var(--primary-dark));
-            color: white;
             margin-top: 1rem;
         }
 
         .btn-card:hover {
-            opacity: 0.9;
             transform: translateY(-2px);
+            box-shadow: 
+                6px 6px 12px rgba(0, 0, 0, 0.15),
+                -6px -6px 12px rgba(255, 255, 255, 0.6);
+            opacity: 0.95;
+        }
+
+        .btn-card:active {
+            transform: translateY(0);
+            box-shadow: 
+                inset 2px 2px 4px rgba(0, 0, 0, 0.2),
+                inset -2px -2px 4px rgba(255, 255, 255, 0.4);
         }
 
         .btn-card:disabled {
-            opacity: 0.7;
+            opacity: 0.6;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
         #paypal-button-container {
             margin-top: 1rem;
             display: none;
+            border-radius: 0.8rem;
+            overflow: hidden;
         }
 
         .security-info {
@@ -213,6 +275,7 @@
             margin-top: 1.5rem;
             font-size: 0.8rem;
             color: var(--gray);
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         /* Animation */
@@ -232,7 +295,7 @@
             }
             
             .payment-title {
-                font-size: 1.3rem;
+                font-size: 1.5rem;
             }
         }
 
@@ -242,21 +305,47 @@
             font-size: 0.8rem;
             margin-top: 0.5rem;
             display: none;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5);
         }
 
         .has-error .form-control {
             border-color: var(--danger);
+            box-shadow: 
+                0 0 0 3px rgba(239, 68, 68, 0.2),
+                3px 3px 6px rgba(0, 0, 0, 0.1),
+                -3px -3px 6px rgba(255, 255, 255, 0.5);
         }
 
         .has-error .error-message {
             display: block;
+        }
+
+        /* Effet de profondeur pour les icônes */
+        .payment-icon i {
+            filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.2));
+        }
+
+        /* Style personnalisé pour le bouton PayPal */
+        .paypal-button-container .paypal-button {
+            border-radius: 0.8rem !important;
+            box-shadow: 
+                4px 4px 8px rgba(0, 0, 0, 0.1),
+                -4px -4px 8px rgba(255, 255, 255, 0.5) !important;
+            transition: all 0.3s !important;
+        }
+
+        .paypal-button-container .paypal-button:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 
+                6px 6px 12px rgba(0, 0, 0, 0.15),
+                -6px -6px 12px rgba(255, 255, 255, 0.6) !important;
         }
     </style>
 </head>
 <body>
     <div class="payment-container">
         <div class="payment-header">
-            <h1 class="payment-title">Paiement Sécurisé</h1>
+            <h1 class="payment-title">UNIVERS EBANK</h1>
             <p class="payment-subtitle">Entrez le montant et vos informations</p>
         </div>
         
@@ -406,7 +495,8 @@
                     layout: 'vertical',
                     color: 'blue',
                     shape: 'rect',
-                    label: 'paypal'
+                    label: 'paypal',
+                    height: 45
                 },
                 createOrder: function(data, actions) {
                     if (!validateForm()) {
